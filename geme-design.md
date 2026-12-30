@@ -18,4 +18,4 @@ Crianças de 7 a 12 anos!
 
 ## ⚠️ Restrições importantes
 - **Nada de violência extrema!** No final, o vilão é redimido, e não destruído!
-- Todos os desafios educativos são adaptados para crianças!
+- Todos os desafios educativos são adaptados para crianças!.
