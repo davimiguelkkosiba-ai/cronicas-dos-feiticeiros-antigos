@@ -32,8 +32,10 @@ class EscolhaTela extends StatelessWidget {
           builder: (context, limites) {
             final escala = MediaQuery.textScalerOf(context).scale(1);
             final ladoALado = limites.maxWidth >= _larguraLadoALado * escala;
+            // Celular deitado: menos espaço no alto, para os atributos caberem.
+            final respiro = MediaQuery.heightOf(context) < 500 ? 8.0 : 16.0;
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: respiro),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -56,7 +58,7 @@ class EscolhaTela extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: respiro),
                   if (ladoALado)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,30 +99,25 @@ class _Cartao extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textos = Theme.of(context).textTheme;
+    final telaBaixa = MediaQuery.heightOf(context) < 500;
     return PainelJogo(
       child: Column(
         children: [
           // Enfeite: sai em tela baixa, para o botão caber.
-          if (MediaQuery.heightOf(context) >= 500)
-            Icon(Icons.face, size: 48, color: _cor),
+          if (!telaBaixa) Icon(Icons.face, size: 48, color: _cor),
           Text(
             personagem.nomeCompleto,
             textAlign: TextAlign.center,
             style: textos.titleLarge,
           ),
           const SizedBox(height: 8),
-          // Antes da descrição: aparece sem rolar em tela baixa (640x360).
+          // Botão e atributos antes da descrição: aparecem sem rolar em tela
+          // baixa (celular deitado).
           BotaoJogo(
             texto: 'Jogar com ${personagem.nome}',
             aoTocar: () => aoEscolher(personagem),
           ),
-          const SizedBox(height: 12),
-          Text(
-            personagem.descricao,
-            textAlign: TextAlign.center,
-            style: textos.bodyMedium,
-          ),
-          const SizedBox(height: 12),
+          SizedBox(height: telaBaixa ? 8 : 12),
           Wrap(
             spacing: 12,
             runSpacing: 4,
@@ -132,6 +129,12 @@ class _Cartao extends StatelessWidget {
                   style: textos.bodyMedium,
                 ),
             ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            personagem.descricao,
+            textAlign: TextAlign.center,
+            style: textos.bodyMedium,
           ),
         ],
       ),

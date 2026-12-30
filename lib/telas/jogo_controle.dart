@@ -18,7 +18,7 @@ class JogoControle extends ChangeNotifier {
     required this.conteudo,
     Random? sorteio,
     DateTime Function()? agora,
-  }) : sorteio = sorteio ?? Random(),
+  }) : sorteio = sorteio ?? Random.secure(),
        agora = agora ?? DateTime.now;
 
   final RepositorioProgresso _repositorio;

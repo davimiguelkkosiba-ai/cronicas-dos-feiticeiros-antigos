@@ -7,7 +7,7 @@ $Raiz = Split-Path $PSScriptRoot -Parent
 $Ferramentas = Join-Path $Raiz '.ferramentas'
 $Relatorios = Join-Path $Raiz 'build/reports'
 $NoWindows = [Environment]::OSVersion.Platform -eq 'Win32NT'
-# Cobertura mínima de linhas de lib/, em %. Medida em dez/2026: 96,5% (239 testes).
+# Cobertura mínima de linhas de lib/, em %. Medida em dez/2026: 96,5% (250 testes).
 # O mínimo é a medida menos 5 pontos (91,5), arredondado para baixo por ser inteiro.
 # Aumente conforme as regras de jogo em Dart puro, com testes, forem criadas; não diminua.
 $CoberturaMinimaPadrao = 91

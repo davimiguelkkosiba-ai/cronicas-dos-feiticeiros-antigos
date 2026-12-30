@@ -1,18 +1,18 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:cronicas_dos_feiticeiros/dominio/desafio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../apoio/exemplos.dart';
+import '../apoio/sorteio.dart';
 
 void main() {
   final banco = perguntasDeExemplo;
   const minuto = Duration(seconds: 60);
   const quaseUmMinuto = Duration(seconds: 59, microseconds: 999999);
 
-  Desafio novo() => Desafio.novo(banco, Random(1));
-  Desafio proxima(Desafio d) => d.proxima(banco, Random(2));
+  Desafio novo() => Desafio.novo(banco, SorteioFixo(1));
+  Desafio proxima(Desafio d) => d.proxima(banco, SorteioFixo(2));
   Desafio acertar(Desafio d) => d.responder(d.pergunta.correta);
   Desafio errar(Desafio d) => d.responder((d.pergunta.correta + 1) % 4);
 
@@ -93,14 +93,14 @@ void main() {
 
     test('sem pergunta do nível usa o mais próximo', () {
       final soDificeis = banco.where((p) => p.dificuldade == 3).toList();
-      final d = Desafio.novo(soDificeis, Random(1));
+      final d = Desafio.novo(soDificeis, SorteioFixo(1));
       expect(d.pergunta.dificuldade, 3);
     });
 
     test('banco sem perguntas livres falha', () {
       final uma = [banco.first];
-      final d = Desafio.novo(uma, Random(1));
-      expect(() => errar(d).proxima(uma, Random(1)), throwsStateError);
+      final d = Desafio.novo(uma, SorteioFixo(1));
+      expect(() => errar(d).proxima(uma, SorteioFixo(1)), throwsStateError);
     });
   });
 
@@ -227,6 +227,37 @@ void main() {
           reason: '$troca',
         );
       }
+    });
+  });
+
+  group('Velocidade tirada', () {
+    Desafio esgotado() => novo().passarTempo(const Duration(seconds: 60));
+
+    test('só existe com o tempo esgotado e dentro do limite', () {
+      expect(novo().velocidadeTirada, isNull);
+      expect(esgotado().velocidadeTirada, isNull);
+      expect(esgotado().comVelocidadeTirada(1).velocidadeTirada, 1);
+      expect(() => novo().comVelocidadeTirada(1), throwsStateError);
+      expect(() => esgotado().comVelocidadeTirada(-1), throwsStateError);
+      expect(() => esgotado().comVelocidadeTirada(3), throwsStateError);
+    });
+
+    test('vai e volta no JSON; valor inválido é recusado', () {
+      final json = esgotado().comVelocidadeTirada(0).toJson();
+      expect(Desafio.fromJson(json, banco).velocidadeTirada, 0);
+      for (final ruim in <Object>[-1, 3, 'dois']) {
+        expect(
+          () => Desafio.fromJson({...json, 'velocidadeTirada': ruim}, banco),
+          throwsFormatException,
+        );
+      }
+      expect(
+        () => Desafio.fromJson({
+          ...novo().toJson(),
+          'velocidadeTirada': 2,
+        }, banco),
+        throwsFormatException,
+      );
     });
   });
 }

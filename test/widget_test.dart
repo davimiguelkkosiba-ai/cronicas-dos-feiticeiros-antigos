@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:cronicas_dos_feiticeiros/app.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'apoio/jogo.dart';
@@ -38,6 +41,44 @@ void main() {
     pacote.falhar = false;
     await tocarEm(tester, 'Tentar de novo');
     expect(find.text('Novo jogo'), findsOneWidget);
+  });
+
+  testWidgets('esconde as barras do sistema ao abrir e ao voltar', (
+    tester,
+  ) async {
+    final modos = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (chamada) async {
+        if (chamada.method == 'SystemChrome.setEnabledSystemUIMode') {
+          modos.add(chamada.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(
+      CronicasApp(
+        pacote: PacoteDoDisco(),
+        criarRepositorio: (_) => RepositorioMemoria(),
+      ),
+    );
+    await tester.pump();
+    expect(modos, ['SystemUiMode.immersiveSticky']);
+
+    for (final estado in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(estado);
+    }
+    await tester.pump();
+    expect(modos, List.filled(2, 'SystemUiMode.immersiveSticky'));
   });
 
   // Sem o armazenamento do aparelho o repositório padrão não existe.

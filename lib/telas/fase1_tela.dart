@@ -65,6 +65,10 @@ class _Fase1TelaState extends State<Fase1Tela> {
   /// Espaço de baixo ocupado pelo joystick.
   static const _barraDeBaixo = 152.0;
 
+  /// De quanto em quanto tempo de pergunta o relógio é salvo: se o aplicativo
+  /// for morto, a criança não ganha de volta mais que isso.
+  static const _intervaloDeGravacao = Duration(seconds: 5);
+
   late final MundoAcademia _mundo;
   late final AppLifecycleListener _cicloDeVida;
   late EtapaFase1 _etapa;
@@ -225,11 +229,16 @@ class _Fase1TelaState extends State<Fase1Tela> {
   }
 
   void _passarTempo(Duration delta) {
+    int intervalos(Desafio d) =>
+        (Regras.tempoPorPergunta - d.restante).inMicroseconds ~/
+        _intervaloDeGravacao.inMicroseconds;
+    final antes = intervalos(_progresso.desafio!);
     final controle = widget.controle
       ..atualizar((p) => p.passarTempo(delta), salvar: false);
+    final desafio = controle.progresso!.desafio!;
     // A perda de Velocidade não pode sumir se o app fechar agora.
-    final situacao = controle.progresso!.desafio!.situacao;
-    if (situacao == SituacaoPergunta.tempoEsgotado) {
+    if (desafio.situacao == SituacaoPergunta.tempoEsgotado ||
+        intervalos(desafio) != antes) {
       unawaited(controle.salvar());
     }
   }

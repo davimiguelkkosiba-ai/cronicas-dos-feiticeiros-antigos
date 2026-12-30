@@ -1,17 +1,18 @@
-import 'dart:math';
-
 import 'package:cronicas_dos_feiticeiros/app.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/desafio.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/mundo_academia.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/personagem.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/progresso.dart';
 import 'package:cronicas_dos_feiticeiros/telas/desafio_tela.dart';
+import 'package:cronicas_dos_feiticeiros/telas/tema.dart';
 import 'package:flutter_scene/kit.dart' show VirtualJoystick;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../apoio/camera.dart';
 import '../apoio/jogo.dart';
 import '../apoio/repositorio_memoria.dart';
+import '../apoio/sorteio.dart';
 import '../apoio/tela.dart';
 
 const _depoisDaProtecao = Duration(milliseconds: 400);
@@ -29,7 +30,7 @@ void main() {
     pacote: PacoteDoDisco(),
     criarRepositorio: (_) => repositorio,
     cena: cena.construir,
-    sorteio: Random(1),
+    sorteio: SorteioFixo(1),
   );
 
   Future<void> abrir(
@@ -177,7 +178,7 @@ void main() {
       expect(cena.ativa, isTrue);
       expect(joystick, findsNothing);
       await tique(tester);
-      expect(cena.mundo!.alvo.z, -8);
+      expect(cena.mundo!.alvo.z, -7);
       await tocarTexto(tester, 'Pular');
 
       expect(salvo().etapa, EtapaFase1.concluida);
@@ -205,7 +206,7 @@ void main() {
           .terminarChegada()
           .conhecer(Personagem.lira)
           .conhecer(Personagem.kael)
-          .iniciarDesafio(perguntasReais, Random(1))
+          .iniciarDesafio(perguntasReais, SorteioFixo(1))
           .passarTempo(const Duration(seconds: 10));
 
   Future<void> continuarDoTitulo(WidgetTester tester) async {
@@ -239,10 +240,10 @@ void main() {
     expect(find.textContaining('Pausado: 50 s'), findsOneWidget);
     await tester.pump(const Duration(seconds: 30));
     await tocarTexto(tester, 'Continuar');
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
-    // Por quadro não se grava.
+    // Por quadro não se grava: antes dos 5 s o save não muda.
     final gravacoes = repositorio.gravados.length;
     expect(salvo().desafio!.restante, const Duration(seconds: 50));
 
@@ -250,7 +251,7 @@ void main() {
     await tester.pump();
     expect(repositorio.gravados.length, greaterThan(gravacoes));
     final restante = salvo().desafio!.restante;
-    expect(restante, lessThan(const Duration(seconds: 46)));
+    expect(restante, lessThan(const Duration(seconds: 48)));
     ciclo(tester, voltar);
     await tester.pump(const Duration(seconds: 5));
     expect(find.textContaining('Pausado'), findsOneWidget);
@@ -264,6 +265,28 @@ void main() {
     expect(salvo().desafio!.restante, restante);
     final segundos = (restante.inMilliseconds / 1000).ceil();
     expect(find.textContaining('Pausado: $segundos s'), findsOneWidget);
+  });
+
+  testWidgets('o relógio da pergunta é salvo a cada 5 s', (tester) async {
+    repositorio.salvo = noMeioDaPergunta(); // restam 50 s
+    await continuarDoTitulo(tester);
+    await tocarTexto(tester, 'Continuar'); // tira a pausa
+    await tester.pump(_depoisDaProtecao);
+    repositorio.gravados.clear();
+
+    Future<void> passar(int segundos) async {
+      for (var i = 0; i < segundos; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+    }
+
+    await passar(3);
+    expect(repositorio.gravados, isEmpty);
+    await passar(3);
+    expect(repositorio.gravados, hasLength(1));
+    expect(salvo().desafio!.restante.inSeconds, inInclusiveRange(44, 45));
+    await passar(10);
+    expect(repositorio.gravados, hasLength(3));
   });
 
   testWidgets('o tempo esgotado é salvo na hora', (tester) async {
@@ -385,15 +408,65 @@ void main() {
     var progresso = noMeioDaPergunta().responder(0);
     while (!progresso.desafio!.terminou) {
       progresso = progresso
-          .continuarDesafio(perguntasReais, Random(1))
+          .continuarDesafio(perguntasReais, SorteioFixo(1))
           .responder(0);
     }
     return progresso
-        .continuarDesafio(perguntasReais, Random(1))
+        .continuarDesafio(perguntasReais, SorteioFixo(1))
         .confirmarAtributos();
   }
 
   Progresso faseConcluida() => naCenaFinal().terminarCenaFinal();
+
+  for (final personagem in Personagem.values) {
+    testWidgets('cena final de ${personagem.nome}: todos visíveis acima da '
+        'fala', (tester) async {
+      // 2400x1080 a 420 dpi.
+      const tamanho = Size(914, 411);
+      var progresso = Progresso.novo(personagem).terminarChegada();
+      for (final colega in personagem.colegas) {
+        progresso = progresso.conhecer(colega);
+      }
+      progresso = progresso
+          .iniciarDesafio(perguntasReais, SorteioFixo(1))
+          .responder(0);
+      while (!progresso.desafio!.terminou) {
+        progresso = progresso
+            .continuarDesafio(perguntasReais, SorteioFixo(1))
+            .responder(0);
+      }
+      repositorio.salvo = progresso
+          .continuarDesafio(perguntasReais, SorteioFixo(1))
+          .confirmarAtributos();
+      await abrir(tester, tamanho: tamanho);
+      await tocarTexto(tester, 'Continuar');
+      await tique(tester);
+      final mundo = cena.mundo!;
+
+      var fim = false;
+      while (!fim) {
+        final fala = tester.getRect(find.byType(PainelJogo));
+        // Começo, meio e fim do passeio da câmera.
+        for (var passo = 0; passo <= 120; passo += 20) {
+          final areas = [
+            for (final figura in Figura.values) naTela(mundo, figura, tamanho),
+          ]..sort((a, b) => a.left.compareTo(b.left));
+          for (final (i, area) in areas.indexed) {
+            expect(area.top, greaterThan(0));
+            expect(area.bottom, lessThan(fala.top));
+            expect(area.left, greaterThan(0));
+            expect(area.right, lessThan(tamanho.width));
+            if (i > 0) expect(area.left, greaterThan(areas[i - 1].right));
+          }
+          for (var i = 0; i < 20; i++) {
+            mundo.avancar(0.1);
+          }
+        }
+        fim = find.text('Próximo').evaluate().isEmpty;
+        if (!fim) await tocarTexto(tester, 'Próximo');
+      }
+    });
+  }
 
   testWidgets('redução de movimento e cena final restaurada', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -403,7 +476,7 @@ void main() {
     await continuarDoTitulo(tester);
 
     expect(cena.mundo!.movimentoReduzido, isTrue);
-    expect(cena.mundo!.olho.x, 3);
+    expect(cena.mundo!.olho.z, 1.5);
     await tique(tester);
     expect(find.textContaining('Você se saiu bem'), findsOneWidget);
   });

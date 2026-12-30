@@ -73,14 +73,18 @@ class MundoAcademia {
   static const _lugaresDosColegas = <(double, double)>[(-4, 2), (4, -1)];
 
   static const _duracaoDaCena = 12.0;
-  static const _lugarDoJogadorNaCena = (0.0, -5.0);
+  // Na cena final todos ficam lado a lado, de frente para a câmera, para
+  // ninguém esconder ninguém. O alvo abaixo do chão deixa as figuras na metade
+  // de cima da tela, acima da caixa de fala.
+  static const _lugarDoJogadorNaCena = (-0.8, -7.2);
   static const _lugaresDosColegasNaCena = <(double, double)>[
-    (-1.8, -4.6),
-    (1.8, -4.6),
+    (-2.2, -6.8),
+    (2.2, -6.8),
   ];
-  static const _Ponto _olhoNoComeco = (x: 0, y: 5, z: 2);
-  static const _Ponto _olhoNoFim = (x: 3, y: 2.2, z: -3.5);
-  static const _Ponto _alvoDaCena = (x: 0, y: 1.4, z: -8);
+  static const _lugarDeThalionNaCena = (0.8, -7.4);
+  static const _Ponto _olhoNoComeco = (x: -2.5, y: 3.4, z: 2.5);
+  static const _Ponto _olhoNoFim = (x: 0, y: 2.5, z: 1.5);
+  static const _Ponto _alvoDaCena = (x: 0, y: -0.9, z: -7);
 
   /// Personagem escolhido.
   final Personagem jogador;
@@ -160,6 +164,7 @@ class MundoAcademia {
     for (final (i, colega) in _figurasDosColegas.indexed) {
       _colocarNaCena(colega, _lugaresDosColegasNaCena[i]);
     }
+    _colocarNaCena(Figura.thalion, _lugarDeThalionNaCena);
   }
 
   /// Posição da câmera.
@@ -226,7 +231,7 @@ class MundoAcademia {
 
   void _colocarNaCena(Figura figura, (double, double) lugar) {
     final (x, z) = lugar;
-    _estados[figura] = EstadoFigura(x: x, z: z, direcao: _paraOFundo);
+    _estados[figura] = EstadoFigura(x: x, z: z, direcao: _paraACamera);
   }
 
   static double _distancia(double dx, double dz) => sqrt(dx * dx + dz * dz);

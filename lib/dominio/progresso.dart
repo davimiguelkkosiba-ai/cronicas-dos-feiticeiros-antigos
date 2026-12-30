@@ -192,11 +192,15 @@ class Progresso {
   /// disso a pergunta está encerrada, então a perda não se repete.
   Progresso passarTempo(Duration delta) {
     final novo = _desafioAtual().passarTempo(delta);
+    if (novo.situacao != SituacaoPergunta.tempoEsgotado) {
+      return _copiar(desafio: novo);
+    }
+    final depois = ficha.perderPorTempo();
     return _copiar(
-      desafio: novo,
-      ficha: novo.situacao == SituacaoPergunta.tempoEsgotado
-          ? ficha.perderPorTempo()
-          : ficha,
+      desafio: novo.comVelocidadeTirada(
+        depois.velocidadePerdida - ficha.velocidadePerdida,
+      ),
+      ficha: depois,
     );
   }
 

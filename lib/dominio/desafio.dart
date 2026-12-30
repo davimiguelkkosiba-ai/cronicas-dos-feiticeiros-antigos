@@ -81,7 +81,16 @@ class Desafio {
           dificuldade > Regras.dificuldadeMaxima) {
         throw const FormatException('Desafio com valor fora do limite.');
       }
+      final tirada = json['velocidadeTirada'];
+      if (tirada is! int? ||
+          (tirada != null &&
+              (situacao != SituacaoPergunta.tempoEsgotado ||
+                  tirada < 0 ||
+                  tirada > Regras.perdaDeVelocidade))) {
+        throw const FormatException('Perda de Velocidade inválida.');
+      }
       return Desafio._(
+        velocidadeTirada: tirada,
         pergunta: pergunta,
         situacao: situacao,
         restante: Duration(milliseconds: restante),
@@ -126,6 +135,7 @@ class Desafio {
     required this.temposEsgotados,
     required this.dificuldade,
     required List<String> usadas,
+    this.velocidadeTirada,
   }) : usadas = List.unmodifiable(usadas);
 
   final Pergunta pergunta;
@@ -146,6 +156,10 @@ class Desafio {
 
   /// Ids das perguntas já mostradas, inclusive a atual.
   final List<String> usadas;
+
+  /// Velocidade realmente perdida quando o tempo acabou (0 se já estava no
+  /// mínimo). Nula com a pergunta não esgotada ou sem essa informação.
+  final int? velocidadeTirada;
 
   bool get terminou =>
       situacao != SituacaoPergunta.respondendo &&
@@ -168,6 +182,16 @@ class Desafio {
       temposEsgotados: temposEsgotados + 1,
       dificuldade: max(1, dificuldade - 1),
     );
+  }
+
+  /// Anota quanta Velocidade o tempo esgotado tirou de verdade.
+  Desafio comVelocidadeTirada(int quantidade) {
+    if (situacao != SituacaoPergunta.tempoEsgotado ||
+        quantidade < 0 ||
+        quantidade > Regras.perdaDeVelocidade) {
+      throw StateError('Perda de Velocidade inválida: $quantidade.');
+    }
+    return _copiar(velocidadeTirada: quantidade);
   }
 
   /// Responde com a alternativa [indice].
@@ -217,6 +241,7 @@ class Desafio {
     'temposEsgotados': temposEsgotados,
     'dificuldade': dificuldade,
     'usadas': usadas,
+    'velocidadeTirada': ?velocidadeTirada,
   };
 
   void _exigirPerguntaAberta() {
@@ -250,6 +275,7 @@ class Desafio {
     int? erros,
     int? temposEsgotados,
     int? dificuldade,
+    int? velocidadeTirada,
   }) => Desafio._(
     pergunta: pergunta,
     situacao: situacao ?? this.situacao,
@@ -260,5 +286,6 @@ class Desafio {
     temposEsgotados: temposEsgotados ?? this.temposEsgotados,
     dificuldade: dificuldade ?? this.dificuldade,
     usadas: usadas,
+    velocidadeTirada: velocidadeTirada ?? this.velocidadeTirada,
   );
 }

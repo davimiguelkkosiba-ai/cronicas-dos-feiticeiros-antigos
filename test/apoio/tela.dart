@@ -1,7 +1,10 @@
 /// Monta uma tela nos testes em um tamanho e uma escala de fonte.
 library;
 
+import 'dart:io';
+
 import 'package:cronicas_dos_feiticeiros/telas/tema.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +13,21 @@ const tamanhosDeTela = [Size(640, 360), Size(360, 640), Size(1280, 800)];
 
 /// Escalas de fonte em que nenhuma tela pode estourar.
 const escalasDeFonte = [1.0, 2.0];
+
+/// Troca a fonte quadrada dos testes (bem mais larga) pela Roboto do SDK, a do
+/// Android. Vale para o resto do arquivo de teste que a chamar.
+Future<void> carregarRoboto() async {
+  final pasta =
+      '${Platform.environment['FLUTTER_ROOT']}'
+      '/bin/cache/artifacts/material_fonts';
+  final fonte = FontLoader('Roboto');
+  for (final peso in ['regular', 'bold']) {
+    fonte.addFont(
+      File('$pasta/roboto-$peso.ttf').readAsBytes().then(ByteData.sublistView),
+    );
+  }
+  await fonte.load();
+}
 
 /// Mostra [tela] com o tema do jogo. Um estouro de layout falha o teste.
 Future<void> montarTela(

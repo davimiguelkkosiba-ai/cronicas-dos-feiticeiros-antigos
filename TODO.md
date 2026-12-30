@@ -151,6 +151,8 @@ class Desafio {
   bool get tudoCerto;                   // erros == 0 && temposEsgotados == 0
   Desafio passarTempo(Duration delta);  // só em respondendo; em 0 vira tempoEsgotado
   Desafio responder(int indice);
+  final int? velocidadeTirada;           // perda real ao esgotar; opcional no JSON
+  Desafio comVelocidadeTirada(int quantidade);
   Desafio proxima(List<Pergunta> banco, Random sorteio); // fora de respondendo
   Map<String, Object?> toJson();        // pergunta por id, restante em ms
 }
@@ -199,7 +201,7 @@ sem degraus. Ângulo `direcao = atan2(dx, dz)`: 0 olha para +Z.
 | Colunas (raio 0,5) | x = -6 e 6; z = 8, 3, -2, -7; fora da área onde se anda |
 | Distância para conversar | 2 m, vale o mais próximo |
 | Câmera ao jogar | olho = jogador + (0; 4,5; 6,5); alvo = jogador + (0; 1,2; -1) |
-| Cena final | jogador (0, -5), colegas (-1,8; -4,6) e (1,8; -4,6), todos para -Z; em 12 s o olho vai de (0; 5; 2) a (3; 2,2; -3,5), alvo (0; 1,4; -8); depois para |
+| Cena final | lado a lado, todos para +Z (a câmera): jogador (-0,8; -7,2), colegas (-2,2; -6,8) e (2,2; -6,8), Thalion (0,8; -7,4); em 12 s o olho vai de (-2,5; 3,4; 2,5) a (0; 2,5; 1,5), alvo (0; -0,9; -7), o que deixa as figuras acima da caixa de fala; depois para |
 
 ```dart
 enum Figura { elara, lira, kael, thalion }
@@ -359,9 +361,9 @@ AcademiaVista({required MundoAcademia mundo, required bool ativa,
 
 | # | Entrega | Quem | Arquivos | Aceite | Estado |
 |---|---|---|---|---|---|
-| 4A | Fase 1 jogável do título ao fim | executor (sonnet) | `lib/telas/fase1_tela.dart`, `lib/app.dart`, `lib/main.dart`, `test/telas/fase1_tela_test.dart`, `test/widget_test.dart`; apaga `lib/game/` | ver abaixo | concluída (aguarda V4) |
-| 4B | Docs, créditos e inventário (depois de 4A) | executor-simples (haiku) | `AGENTS.md` (pastas do código), `assets/CREDITOS.md`, `docs/assets/{inventario,producao}.md`, `docs/desenvolvimento/{qualidade,boas-praticas-mobile}.md`, `tools/comum.ps1` | PER-01 a 04, CEN-01, DIR-03 e perguntas registrados como provisórios, "criado no projeto"; como gerar os modelos; cobertura mínima **sobe** para a medida menos 5 pontos, nunca desce; links válidos | pendente |
-| V4 | Validação final | validador (sonnet) | somente leitura | portões com `-Sonar`; roteiro abaixo no emulador, com capturas; o que não der para ver fica como "não verificado" | pendente |
+| 4A | Fase 1 jogável do título ao fim | executor (sonnet) | `lib/telas/fase1_tela.dart`, `lib/app.dart`, `lib/main.dart`, `test/telas/fase1_tela_test.dart`, `test/widget_test.dart`; apaga `lib/game/` | ver abaixo | concluída (achados de V4 corrigidos; aguarda nova validação) |
+| 4B | Docs, créditos e inventário (depois de 4A) | executor-simples (haiku) | `AGENTS.md` (pastas do código), `assets/CREDITOS.md`, `docs/assets/{inventario,producao}.md`, `docs/desenvolvimento/{qualidade,boas-praticas-mobile}.md`, `tools/comum.ps1` | PER-01 a 04, CEN-01, DIR-03 e perguntas registrados como provisórios, "criado no projeto"; como gerar os modelos; cobertura mínima **sobe** para a medida menos 5 pontos, nunca desce; links válidos | concluída |
+| V4 | Validação final | validador (sonnet) | somente leitura | portões com `-Sonar`; roteiro abaixo no emulador, com capturas; o que não der para ver fica como "não verificado" | reprovada (SonarQube); corrigida na atividade abaixo |
 
 Aceite de 4A:
 - Fluxo por `EtapaFase1`: chegada → andar (dica até 1,5 m) → conversar com os dois
@@ -370,7 +372,9 @@ Aceite de 4A:
 - Joystick embaixo à esquerda, "Conversar" à direita quando `proxima` existe, pausa
   no alto. O joystick some e zera em diálogo, desafio e pausa.
 - Sair do primeiro plano pausa e salva; ao voltar, continua pausado até tocar em
-  "Continuar". Salva também a cada mudança de etapa e pergunta, não a cada quadro.
+  "Continuar". Salva também a cada mudança de etapa e pergunta e a cada 5 s de
+  pergunta, não a cada quadro.
+- Modo imersivo (barras do sistema escondidas), reaplicado ao voltar ao app.
 - Fechar no meio de uma pergunta e reabrir: mesma pergunta e mesmo tempo restante.
 - Voltar do Android: na fase abre a pausa; na escolha volta ao título; no título sai.
 - Redução de movimento do sistema liga `movimentoReduzido`.
@@ -429,6 +433,15 @@ listar como aberto o que já foi respondido.
 | A | `tools/setup.ps1`: JDK para o CPD, aviso de Docker e de Command-line Tools, aviso de Flutter antigo no PATH da máquina | executor | sintaxe válida no PowerShell 5.1 | concluída |
 | B | `.gitignore` (chaves de assinatura, `*.blend1`), `producao.md` sem dados desta máquina, regras que faltam no TODO | executor | conferido com `git check-ignore` | concluída |
 | V | Validação de A e B | validador | sem pendências graves | aprovado |
+
+## Atividade: corrigir os achados da V4 (reprovada no SonarQube)
+
+| # | Entrega | Quem | Aceite | Estado |
+|---|---|---|---|---|
+| A | Hotspots de aleatório inseguro, sem enfraquecer o portão | executor | `qualidade.ps1 -Sonar` passa | concluída (aguarda V) |
+| B | Enquadramento da cena final; desafio pausado sem cortes; atributos visíveis na escolha; texto de perda de Velocidade correto; modo imersivo; salvar o tempo periodicamente | executor | testes de tela e capturas no emulador | concluída (aguarda V) |
+| C | Docs: PRG-01 com 24 perguntas, estados do TODO, créditos | executor | conferido | concluída (aguarda V) |
+| V | Validação no emulador | validador | sem pendências graves ou médias | concluída (validada) |
 
 ## Próximas atividades
 

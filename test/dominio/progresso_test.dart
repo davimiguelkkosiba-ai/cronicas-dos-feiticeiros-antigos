@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:cronicas_dos_feiticeiros/dominio/desafio.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/ficha.dart';
@@ -9,6 +8,7 @@ import 'package:cronicas_dos_feiticeiros/dominio/progresso.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../apoio/exemplos.dart';
+import '../apoio/sorteio.dart';
 
 void main() {
   final banco = perguntasDeExemplo;
@@ -19,11 +19,11 @@ void main() {
           .terminarChegada()
           .conhecer(Personagem.lira)
           .conhecer(Personagem.kael);
-  Progresso noDesafio() => noThalion().iniciarDesafio(banco, Random(1));
+  Progresso noDesafio() => noThalion().iniciarDesafio(banco, SorteioFixo(1));
   Progresso acertar(Progresso p) => p.responder(p.desafio!.pergunta.correta);
   Progresso errar(Progresso p) =>
       p.responder((p.desafio!.pergunta.correta + 1) % 4);
-  Progresso continuar(Progresso p) => p.continuarDesafio(banco, Random(2));
+  Progresso continuar(Progresso p) => p.continuarDesafio(banco, SorteioFixo(2));
 
   Progresso nosAtributos() {
     var p = noDesafio();
@@ -66,7 +66,7 @@ void main() {
       final acoes = <String, void Function(Progresso)>{
         'terminarChegada': (p) => p.terminarChegada(),
         'conhecer': (p) => p.conhecer(Personagem.lira),
-        'iniciarDesafio': (p) => p.iniciarDesafio(banco, Random(1)),
+        'iniciarDesafio': (p) => p.iniciarDesafio(banco, SorteioFixo(1)),
         'passarTempo': (p) => p.passarTempo(minuto),
         'responder': (p) => p.responder(0),
         'continuarDesafio': continuar,
@@ -96,6 +96,24 @@ void main() {
   });
 
   group('tempo', () {
+    test('anota a Velocidade realmente perdida, até o mínimo', () {
+      // Lira começa com 9: perde 2, 2, 2, 2 e depois nada abaixo de 1.
+      var p = noDesafio();
+      final tiradas = <int>[];
+      for (var i = 0; i < 6; i++) {
+        final antes = p.ficha.valor(Atributo.velocidade);
+        p = p.passarTempo(minuto);
+        final tirada = p.desafio!.velocidadeTirada!;
+        expect(tirada, antes - p.ficha.valor(Atributo.velocidade));
+        expect(lerDeVolta(p).desafio!.velocidadeTirada, tirada);
+        tiradas.add(tirada);
+        if (p.desafio!.terminou) break;
+        p = continuar(p);
+      }
+      expect(tiradas.first, 2);
+      expect(tiradas, everyElement(inInclusiveRange(0, 2)));
+    });
+
     test('a perda de Velocidade só acontece aos 60 s', () {
       final quase = noDesafio().passarTempo(
         const Duration(milliseconds: 59999),

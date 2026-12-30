@@ -296,7 +296,7 @@ Arquivo: `assets/dados/perguntas/fase_NN.json`.
 
 | ID | Fase | Matéria e tema | Qtde. | Prior. | Status |
 |---|---|---|---|---|---|
-| PRG-01 | 1 | Português: completar frases | 15 | P0 | validação (provisório) |
+| PRG-01 | 1 | Português: completar frases | 24 | P0 | validação (provisório) |
 | PRG-02 | 2 | Ciências: ervas mágicas | 15 | P1 | pendente |
 | PRG-03 | 3 | Matemática: somas e subtrações | 15 | P1 | pendente |
 | PRG-04 | 4 | Ciências: plantas | 15 | P1 | pendente |

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:cronicas_dos_feiticeiros/dados/repositorio_local.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/personagem.dart';
@@ -8,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../apoio/exemplos.dart';
+import '../apoio/sorteio.dart';
 
 /// Preferências em memória, só com o que o repositório usa.
 class _Preferencias implements SharedPreferencesAsync {
@@ -73,7 +73,7 @@ void main() {
   test('grava e lê, inclusive no meio de um desafio', () async {
     final desafio = terceiro
         .conhecer(Personagem.kael)
-        .iniciarDesafio(perguntasDeExemplo, Random(1))
+        .iniciarDesafio(perguntasDeExemplo, SorteioFixo(1))
         .passarTempo(const Duration(seconds: 25));
 
     await repositorio.gravar(desafio);

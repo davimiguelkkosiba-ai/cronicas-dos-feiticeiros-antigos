@@ -242,48 +242,48 @@ void main() {
       _esperarPonto(mundo.alvo, 3, 1.2, 8);
     });
 
-    test('cena final põe todos nos lugares, olhando para o fundo', () {
+    test('cena final põe todos nos lugares, de frente para a câmera', () {
       for (final jogador in Personagem.values) {
         final novo = MundoAcademia(jogador);
         _empurrar(novo, 1, 0, 3);
         novo.iniciarCenaFinal();
 
-        expect(_ate(_eu(novo), 0, -5), 0);
+        expect(_ate(_eu(novo), -0.8, -7.2), 0);
         final [primeiro, segundo] = [
           for (final c in jogador.colegas)
             novo.figuras[Figura.values.byName(c.name)]!,
         ];
-        expect(_ate(primeiro, -1.8, -4.6), 0);
-        expect(_ate(segundo, 1.8, -4.6), 0);
-        for (final estado in [_eu(novo), primeiro, segundo]) {
-          expect(estado.direcao, closeTo(pi, 1e-9));
+        expect(_ate(primeiro, -2.2, -6.8), 0);
+        expect(_ate(segundo, 2.2, -6.8), 0);
+        for (final estado in novo.figuras.values) {
+          expect(estado.direcao, 0);
           expect(estado.andando, isFalse);
         }
-        expect(_ate(novo.figuras[Figura.thalion]!, 0, -8), 0);
+        expect(_ate(novo.figuras[Figura.thalion]!, 0.8, -7.4), 0);
         expect(novo.proxima, isNull);
       }
     });
 
     test('vai do começo ao fim em 12 s e para', () {
       mundo.iniciarCenaFinal();
-      _esperarPonto(mundo.olho, 0, 5, 2);
-      _esperarPonto(mundo.alvo, 0, 1.4, -8);
+      _esperarPonto(mundo.olho, -2.5, 3.4, 2.5);
+      _esperarPonto(mundo.alvo, 0, -0.9, -7);
 
       for (var i = 0; i < 60; i++) {
         mundo.avancar(0.1);
       }
-      _esperarPonto(mundo.olho, 1.5, 3.6, -0.75);
+      _esperarPonto(mundo.olho, -1.25, 2.95, 2);
 
       for (var i = 0; i < 60; i++) {
         mundo.avancar(0.1);
       }
-      _esperarPonto(mundo.olho, 3, 2.2, -3.5);
+      _esperarPonto(mundo.olho, 0, 2.5, 1.5);
 
       for (var i = 0; i < 30; i++) {
         mundo.avancar(0.1);
       }
-      _esperarPonto(mundo.olho, 3, 2.2, -3.5);
-      _esperarPonto(mundo.alvo, 0, 1.4, -8);
+      _esperarPonto(mundo.olho, 0, 2.5, 1.5);
+      _esperarPonto(mundo.alvo, 0, -0.9, -7);
     });
 
     test('ignora o joystick e não reinicia', () {
@@ -296,7 +296,7 @@ void main() {
       mundo.iniciarCenaFinal();
 
       expect(mundo.olho, olho);
-      expect(_ate(_eu(mundo), 0, -5), 0);
+      expect(_ate(_eu(mundo), -0.8, -7.2), 0);
       expect(mundo.distanciaAndada, 0);
     });
 
@@ -304,8 +304,8 @@ void main() {
       mundo
         ..movimentoReduzido = true
         ..iniciarCenaFinal();
-      _esperarPonto(mundo.olho, 3, 2.2, -3.5);
-      _esperarPonto(mundo.alvo, 0, 1.4, -8);
+      _esperarPonto(mundo.olho, 0, 2.5, 1.5);
+      _esperarPonto(mundo.alvo, 0, -0.9, -7);
     });
   });
 }

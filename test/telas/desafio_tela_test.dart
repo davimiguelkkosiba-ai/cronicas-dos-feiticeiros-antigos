@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:cronicas_dos_feiticeiros/dominio/desafio.dart';
 import 'package:cronicas_dos_feiticeiros/dominio/pergunta.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../apoio/exemplos.dart';
+import '../apoio/sorteio.dart';
 import '../apoio/tela.dart';
 
 const _dica = 'Complete a frase.';
@@ -42,6 +42,10 @@ class _JogoState extends State<_Jogo> {
       passado += delta;
       if (delta > maiorSalto) maiorSalto = delta;
       desafio = desafio.passarTempo(delta);
+      // O jogo anota quanto a ficha perdeu.
+      if (desafio.situacao == SituacaoPergunta.tempoEsgotado) {
+        desafio = desafio.comVelocidadeTirada(2);
+      }
     }),
     aoResponder: (indice) => mudar(() {
       respostas++;
@@ -49,7 +53,7 @@ class _JogoState extends State<_Jogo> {
     }),
     aoContinuar: () => mudar(() {
       continuacoes++;
-      desafio = desafio.proxima(perguntasDeExemplo, Random(1));
+      desafio = desafio.proxima(perguntasDeExemplo, SorteioFixo(1));
     }),
     aoPausar: () => mudar(() => pausado = true),
     aoRetomar: () => mudar(() => pausado = false),
@@ -58,7 +62,7 @@ class _JogoState extends State<_Jogo> {
 
 void main() {
   Desafio novo([List<Pergunta>? banco]) =>
-      Desafio.novo(banco ?? perguntasDeExemplo, Random(1));
+      Desafio.novo(banco ?? perguntasDeExemplo, SorteioFixo(1));
   final certa = novo().pergunta.alternativas[novo().pergunta.correta];
   final errada =
       novo().pergunta.alternativas[(novo().pergunta.correta + 1) % 4];
@@ -330,6 +334,50 @@ void main() {
     }
   }
 
+  testWidgets('mostra a Velocidade que foi realmente perdida', (tester) async {
+    final esgotado = novo().passarTempo(const Duration(seconds: 60));
+    for (final (tirada, texto) in [
+      (0, 'Velocidade no mínimo: nada foi tirado.'),
+      (1, 'Velocidade -1: o ponto volta.'),
+      (2, 'Velocidade -2: os pontos voltam.'),
+    ]) {
+      await montar(tester, desafio: esgotado.comVelocidadeTirada(tirada));
+
+      expect(find.text(texto), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('pausado em celular deitado mostra todas as alternativas', (
+    tester,
+  ) async {
+    final banco = lerPerguntas(
+      File('assets/dados/perguntas/fase_01.json').readAsStringSync(),
+    );
+    // 2400x1080 a 420 dpi com as barras do sistema (48) ainda visíveis, menos
+    // a faixa do "Voltar ao início" (56).
+    for (final pergunta in banco) {
+      final jogo = await montar(
+        tester,
+        desafio: Desafio.novo([
+          pergunta,
+        ], SorteioFixo(1)).passarTempo(const Duration(seconds: 1)),
+        tamanho: const Size(914, 411 - 48 - 56),
+      );
+      jogo.mudar(() => jogo.pausado = true);
+      await tester.pump();
+
+      final janela = tester.getRect(find.byType(Scrollable));
+      for (final alternativa in pergunta.alternativas) {
+        final botao = tester.getRect(
+          find.widgetWithText(FilledButton, alternativa),
+        );
+        expect(janela.expandToInclude(botao), janela, reason: pergunta.id);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('perguntas reais cabem em 640x360 sem rolar nem cortar', (
     tester,
   ) async {
@@ -348,11 +396,12 @@ void main() {
     }
 
     for (final pergunta in banco) {
-      final aberta = Desafio.novo([pergunta], Random(1));
+      final aberta = Desafio.novo([pergunta], SorteioFixo(1));
       for (final desafio in [
         aberta.passarTempo(const Duration(seconds: 1)),
         aberta.responder((pergunta.correta + 1) % 4),
-        aberta.passarTempo(const Duration(seconds: 60)),
+        aberta.passarTempo(const Duration(seconds: 60)).comVelocidadeTirada(0),
+        aberta.passarTempo(const Duration(seconds: 60)).comVelocidadeTirada(2),
       ]) {
         await montar(tester, desafio: desafio);
         await tester.pump();

@@ -190,11 +190,13 @@ class _DesafioTelaState extends State<DesafioTela>
                       corpo: _aberta
                           ? _corpoDaPergunta(context)
                           : _corpoDaExplicacao(context),
-                      rodape: widget.pausado
-                          ? _botaoContinuar(widget.aoRetomar)
-                          : _aberta
+                      // Com a pergunta aberta e pausada, "Continuar" vai no
+                      // alto, para as alternativas caberem em tela baixa.
+                      rodape: _aberta
                           ? null
-                          : _botaoContinuar(_continuar),
+                          : _botaoContinuar(
+                              widget.pausado ? widget.aoRetomar : _continuar,
+                            ),
                     ),
             ),
           ),
@@ -254,7 +256,9 @@ class _DesafioTelaState extends State<DesafioTela>
           ),
           style: tema.textTheme.titleLarge,
         ),
-        if (!widget.pausado)
+        if (widget.pausado)
+          _botaoContinuar(widget.aoRetomar)
+        else
           BotaoJogo(
             texto: 'Pausar',
             icone: Icons.pause,
@@ -378,12 +382,13 @@ class _DesafioTelaState extends State<DesafioTela>
           ),
         const SizedBox(height: 4),
         Text(pergunta.explicacao, style: tema.textTheme.bodyMedium),
-        if (desafio.situacao == SituacaoPergunta.tempoEsgotado) ...[
+        if (desafio.velocidadeTirada case final tirada?) ...[
           const SizedBox(height: 4),
-          Text(
-            'Velocidade -${Regras.perdaDeVelocidade}: os pontos voltam.',
-            style: tema.textTheme.bodyMedium,
-          ),
+          Text(switch (tirada) {
+            0 => 'Velocidade no mínimo: nada foi tirado.',
+            1 => 'Velocidade -1: o ponto volta.',
+            _ => 'Velocidade -$tirada: os pontos voltam.',
+          }, style: tema.textTheme.bodyMedium),
         ],
       ],
     );

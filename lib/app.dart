@@ -71,15 +71,25 @@ class _InicioState extends State<_Inicio> {
   JogoControle? _controle;
   var _falhou = false;
   var _tela = _Tela.titulo;
+  late final AppLifecycleListener _cicloDeVida;
 
   @override
   void initState() {
     super.initState();
+    // O Android pode devolver as barras do sistema ao voltar para o jogo.
+    _cicloDeVida = AppLifecycleListener(onResume: _ocuparTelaToda);
+    _ocuparTelaToda();
     unawaited(_abrir());
   }
 
+  /// Esconde as barras do sistema; um arrasto da borda as mostra por instantes.
+  void _ocuparTelaToda() => unawaited(
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky),
+  );
+
   @override
   void dispose() {
+    _cicloDeVida.dispose();
     _controle?.dispose();
     super.dispose();
   }

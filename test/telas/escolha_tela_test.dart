@@ -89,4 +89,23 @@ void main() {
       });
     }
   }
+
+  testWidgets('em celular deitado Vida e Mana aparecem sem rolar', (
+    tester,
+  ) async {
+    // Por último: a fonte carregada vale para os testes seguintes.
+    await tester.runAsync(carregarRoboto);
+    // Área útil medida no emulador 2400x1080 a 420 dpi, sem o modo imersivo:
+    // as barras e o recorte da câmera tiram 52 de largura e 52 de altura.
+    await montarTela(tester, tela(), tamanho: const Size(862, 359));
+
+    for (final personagem in Personagem.values) {
+      for (final atributo in [Atributo.vida, Atributo.mana]) {
+        final texto = find.text(
+          '${atributo.rotulo}: ${personagem.iniciais[atributo]}',
+        );
+        expect(tester.getRect(texto.first).bottom, lessThanOrEqualTo(359));
+      }
+    }
+  });
 }
