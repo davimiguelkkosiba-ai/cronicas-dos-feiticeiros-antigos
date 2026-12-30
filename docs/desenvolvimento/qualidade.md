@@ -11,11 +11,16 @@ O script não reescreve o código e termina com erro se algum portão falhar.
 |---|---|---|
 | Formatação | `lib`, `test`, `hook` formatados | `dart format lib test hook` |
 | Análise estática | nada apontado (`analysis_options.yaml`, modo estrito) | skill `dart-run-static-analysis` |
-| Testes e cobertura | testes passando e cobertura mínima de `lib/` (`$CoberturaMinimaPadrao` em `tools/comum.ps1`) | skills `dart-add-unit-test`, `dart-collect-coverage` |
-| Código duplicado | [PMD CPD](https://pmd.github.io/pmd/pmd_userdocs_cpd.html), blocos de 100 tokens ou mais | extrair o trecho comum |
-| SonarQube (`-Sonar`) | Quality Gate `Cronicas`: nenhum apontamento, hotspots revisados, cobertura, duplicação até 3%, testes passando | ver o painel |
+| Testes e cobertura | testes passando e pelo menos **50%** das linhas de `lib/` (`$CoberturaMinimaPadrao` em `tools/comum.ps1`; medido: 54,1%) | skills `dart-add-unit-test`, `dart-collect-coverage` |
+| Código duplicado | [PMD CPD](https://pmd.github.io/pmd/pmd_userdocs_cpd.html), em `lib/` e `test/`, blocos de 100 tokens ou mais | extrair o trecho comum |
+| SonarQube (`-Sonar`) | Quality Gate próprio `Cronicas`, sobre o código inteiro: nenhum apontamento, hotspots 100% revisados, cobertura mínima de 50%, duplicação até 3%, testes sem falhas nem erros | ver o painel |
 
-O PMD não tem regras para Dart: dele só se usa o CPD.
+O PMD não tem regras para Dart: dele só se usa o CPD. O SonarQube **não detecta
+duplicação em Dart**: a condição de 3% não protege o código Dart, quem faz isso é
+só o CPD.
+
+A cobertura inclui todo arquivo de `lib/`: o script cria um teste temporário que
+importa todos eles e o apaga ao terminar.
 
 **Não enfraqueça o portão para passar** (baixar a cobertura, `// ignore`, apagar
 teste). Exceção precisa de justificativa escrita no código ou no TODO.md.
@@ -23,7 +28,8 @@ teste). Exceção precisa de justificativa escrita no código ou no TODO.md.
 ## Requisitos
 - Flutter no PATH.
 - **Java** no PATH, para o PMD (ele é baixado em `.ferramentas/` na primeira vez).
-- **Docker** aberto, só para `-Sonar`.
+- **Docker** aberto e Windows, só para `-Sonar` (`tools/sonar.ps1` recusa outros
+  sistemas).
 
 ## SonarQube
 Servidor próprio deste projeto (`docker-compose.sonar.yml`), em
@@ -40,8 +46,9 @@ docker compose -f docker-compose.sonar.yml down -v               # apaga o hist�
 ```
 
 ## No GitHub
-`.github/workflows/qualidade.yml` roda os portões em cada Pull Request, **sem o
-Sonar**, que é local.
+`.github/workflows/qualidade.yml` foi preparado para rodar os portões em cada
+Pull Request (Ubuntu, Flutter 3.50.4, Java 21), **sem o Sonar**, que é local.
+**Ainda nunca foi executado:** confira o resultado no primeiro Pull Request.
 
 ## O que os portões não cobrem
 - **Visual e 3D:** os testes de PC não têm GPU. Ver no emulador ou aparelho

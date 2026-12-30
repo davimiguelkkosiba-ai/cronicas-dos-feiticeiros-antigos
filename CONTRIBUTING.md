@@ -10,19 +10,25 @@ cd cronicas-dos-feiticeiros-antigos
 powershell -ExecutionPolicy Bypass -File tools\setup.ps1
 ```
 
-O script instala o que faltar (Git, uv, Flutter stable, Android Studio), baixa as
-dependências e configura o plugin do Claude Code. Para modelagem 3D, acrescente
-`-ComBlender`. As licenças do Android são exibidas para você ler e aceitar.
+O script instala o que faltar (Git, uv, um JDK para o detector de código
+duplicado, Flutter stable, Android Studio), baixa as dependências e configura o
+plugin do Claude Code. Para modelagem 3D, acrescente `-ComBlender`. As licenças
+do Android são exibidas para você ler e aceitar.
+
+Se o Android Studio for instalado agora, abra-o, conclua o assistente e rode o
+script de novo. Se o script avisar que faltam as Command-line Tools, instale-as em
+*SDK Manager → SDK Tools → Android SDK Command-line Tools (latest)* e rode-o mais
+uma vez. Se avisar que há outro Flutter no PATH da máquina, remova essa entrada
+(exige administrador): ela tem prioridade sobre a que o script adiciona.
 
 O script **não** instala:
 
 | Programa | Para quê |
 |---|---|
 | [Claude Code](https://claude.com/claude-code) | trabalhar com agentes (opcional; instale antes do script) |
-| Java (JDK) no PATH | detector de código duplicado dos portões |
-| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | SonarQube local (`-Sonar`) |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | SonarQube local (`-Sonar`); o script avisa se faltar |
 
-Em **Linux ou macOS**, instale Flutter 3.50.4+, Android Studio e uv, e rode
+Em **Linux ou macOS**, instale Flutter 3.50.4+, Android Studio, um JDK e uv, e rode
 `flutter pub get`. O Sonar local só foi preparado para Windows.
 Compilar para iPhone exige macOS com Xcode.
 

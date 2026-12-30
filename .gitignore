@@ -57,3 +57,14 @@ app.*.map.json
 # Segredos locais
 .env
 .env.*
+
+# Chaves e certificados de assinatura
+*.jks
+*.keystore
+key.properties
+*.p12
+*.p8
+*.mobileprovision
+
+# Cópia automática do Blender
+*.blend1

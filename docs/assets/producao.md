@@ -10,7 +10,9 @@ Como criar, integrar e aceitar cada item do [inventário](inventario.md).
 2. **Registrar em [`assets/CREDITOS.md`](../../assets/CREDITOS.md)** no mesmo
    commit, inclusive o que for feito no projeto. Licença conferida **por
    arquivo**; sem licença clara, não entra.
-3. **Público infantil:** nada de violência gráfica ou terror intenso.
+3. **Público de 7 a 12 anos:** nada de violência extrema ou cenas muito
+   assustadoras; o vilão é redimido, nunca destruído. Visual 3D colorido e
+   amigável ([game design](../../game-design.md)).
 4. **Validação independente:** quem valida é um agente ou pessoa diferente de
    quem produziu. Áudio e aparência precisam de **alguém que ouça e veja**; um
    agente que só lê arquivos não aprova isso.
@@ -19,15 +21,15 @@ Como criar, integrar e aceitar cada item do [inventário](inventario.md).
 
 | Recurso | Para quê | Situação |
 |---|---|---|
-| Blender 5.3.1 | Modelagem, rig, animação, exportação `.glb` | instalado |
-| MCP `blender` (`mcp-for-blender`, ver `.mcp.json`) | Agente operar o Blender | configurado |
-| `flutter_scene` 0.25.1 | Carregar `.glb` e `.fmat` de `assets/` pelo build hook | no projeto |
-| `flutter_scene_soloud` | Áudio | **a adicionar** |
-| Piper TTS (`pip install piper-tts`) | Vozes sintéticas, só no computador de produção | **a instalar** |
-| Editor de áudio (proposta: Audacity ou ffmpeg) | Cortar, normalizar, converter | a escolher |
-| Editor de imagem 2D (proposta: Krita, GIMP ou Inkscape) | Texturas, ícones, conceito | a escolher |
+| Blender | Modelagem, rig, animação, exportação `.glb` | opcional: `tools\setup.ps1 -ComBlender` instala |
+| MCP `blender` (`mcp-for-blender`, ver `.mcp.json`) | Agente operar o Blender | configurado no projeto; o add-on vem com `-ComBlender` |
+| `flutter_scene` 0.25.1 | Carregar `.glb` e `.fmat` de `assets/` pelo build hook | no `pubspec.yaml` |
+| `flutter_scene_soloud` | Áudio | **a adicionar** ao `pubspec.yaml` |
+| Piper TTS (`pip install piper-tts`) | Vozes sintéticas, só no computador de produção | instalação manual |
+| Editor de áudio (proposta: Audacity ou ffmpeg) | Cortar, normalizar, converter | a escolher; instalação manual |
+| Editor de imagem 2D (proposta: Krita, GIMP ou Inkscape) | Texturas, ícones, conceito | a escolher; instalação manual |
 | Gravação humana (microfone, sala silenciosa) | Vozes finais | decisão do responsável |
-| Higgsfield MCP | Geração por IA paga | **0 créditos (plano grátis)**; só com decisão de pagar |
+| Higgsfield MCP | Geração por IA | opcional, gasta créditos pagos, não está no `.mcp.json`; só com decisão de pagar |
 | Revisor pedagógico | Conferir as perguntas | a definir |
 
 ### Fontes gratuitas (conferir a licença de cada arquivo)
@@ -100,6 +102,10 @@ fundos. Cada pasta de arquivos comuns (`assets/ui/`, `assets/audio/...`,
 
 ## Vozes
 
+O design pede **narração suave**. Nomes de feitiços `Protego Maior` e `Revelio`
+estão pendentes de confirmação ([TODO](../../TODO.md)): não grave falas com eles
+antes.
+
 ### Piper TTS
 
 - Motor com licença **GPL-3.0**: usar **só como ferramenta de produção, fora do
@@ -145,7 +151,8 @@ ouvir tudo: pronúncia de nomes próprios, clareza, tom.
 
 ## Música e efeitos sonoros
 
-Origem, em ordem: criado no projeto, CC0 com licença conferida, encomendado com
+Músicas **calmas e mágicas**; efeitos de magia, poções e criaturas. Origem, em
+ordem: criado no projeto, CC0 com licença conferida, encomendado com
 direitos por escrito. Loops sem estalo; volumes em barramentos separados
 (música, efeitos, voz, interface) com controle nos ajustes, e música mais baixa
 durante falas. Implementação: skill `flutter_scene-audio` (efeitos com
@@ -153,11 +160,10 @@ durante falas. Implementação: skill `flutter_scene-audio` (efeitos com
 
 ## Cutscenes
 
-**Proposta:** cenas em tempo real no próprio motor (roteiro `.json` com câmera,
-animações, falas e legendas), reaproveitando cenários e personagens. Vídeo
-pré-renderizado somaria 21 arquivos ao download. O design fala em "pequeno vídeo
-3D": **confirmar com o responsável**. Em qualquer formato: curtas (15–30 s), com
-legenda, botão de pular e opção de rever.
+Decidido pelo design: cenas em tempo real **dentro do próprio jogo**, com os
+modelos 3D dos personagens (roteiro `.json` com câmera, animações, falas e
+legendas), reaproveitando cenários. Não há vídeo pré-renderizado. Propostas:
+curtas (15–30 s), com legenda, botão de pular e opção de rever.
 
 ## Perguntas educativas
 
@@ -175,9 +181,14 @@ Texto original, sem copiar provas ou livros. Formato proposto:
 }
 ```
 
-- Faixa etária e série: **a definir** (Elara tem 12 anos; a BNCC pode guiar).
+- Público de **7 a 12 anos**: é uma faixa larga. Proposta: níveis pelo campo
+  `dificuldade`, com a [BNCC](https://basenacionalcomum.mec.gov.br/) como guia;
+  frases curtas e leitura em voz alta para quem está começando a ler.
+- Temas em [desafios](../desafios.md). Cada pergunta tem até **60 segundos**, que
+  só correm com o jogo aberto e sem pausa.
+- `explicacao` é obrigatória e curta: aparece sempre que a criança erra.
 - Um teste automatizado deve conferir: IDs únicos, índice `correta` válido,
-  alternativas sem repetição, quantidade mínima por fase.
+  alternativas sem repetição, explicação preenchida, quantidade mínima por fase.
 - Revisão de conteúdo por agente diferente **e**, antes de publicar, por uma
   pessoa da área de educação.
 - "Ervas mágicas" e "remédios naturais": deixar claro que são do mundo do jogo e

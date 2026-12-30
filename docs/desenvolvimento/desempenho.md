@@ -44,8 +44,8 @@ de malha, textura e áudio estão em [produção de assets](../assets/producao.m
   ([guia](https://docs.flutter.dev/perf/app-size)).
 - Comprimir áudio e texturas, remover asset sem uso.
 - Conferir o [limite de tamanho da Play](https://support.google.com/googleplay/android-developer/answer/9859372)
-  antes de adicionar muito áudio ou vídeo. Os vídeos de transição são melhores
-  renderizados no motor do que embarcados como arquivo.
+  antes de adicionar muito áudio. As cenas de transição são feitas dentro do
+  próprio jogo, sem arquivos de vídeo.
 
 ## Bateria
 - Parar renderização, temporizadores e áudio em segundo plano.

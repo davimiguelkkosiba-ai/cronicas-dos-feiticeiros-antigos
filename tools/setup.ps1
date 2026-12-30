@@ -47,6 +47,11 @@ if (-not (Test-Comando winget)) { throw 'winget não encontrado. Instale o "Inst
 
 Install-ComWinget 'Git.Git' 'git'
 Install-ComWinget 'astral-sh.uv' 'uvx'
+# JDK para o PMD CPD (tools/qualidade.ps1 procura `java` no PATH).
+Install-ComWinget 'Microsoft.OpenJDK.21' 'java'
+if (-not (Test-Comando java)) {
+  Write-Warning 'java não está no PATH; os portões de qualidade vão falhar. Instale um JDK e abra um terminal novo.'
+}
 
 # --- Flutter ---------------------------------------------------------------
 $flutter = (Get-Command flutter -ErrorAction SilentlyContinue).Source
@@ -76,7 +81,11 @@ if (-not $sdk) {
   Write-Warning 'Abra o Android Studio uma vez, conclua o assistente (baixa o SDK) e rode este script de novo.'
   exit 1
 }
-if ([Console]::IsInputRedirected) {
+if (-not (Test-Path (Join-Path $sdk 'cmdline-tools\*\bin\sdkmanager.bat'))) {
+  Write-Warning ("Faltam as Command-line Tools em $sdk; sem elas não dá para aceitar as licenças. " +
+    'No Android Studio, abra SDK Manager > SDK Tools, marque "Android SDK Command-line Tools (latest)", ' +
+    'clique em Apply e rode este script de novo.')
+} elseif ([Console]::IsInputRedirected) {
   Write-Warning 'Terminal não interativo. Para aceitar as licenças do Android, rode: flutter doctor --android-licenses'
 } else {
   Write-Host 'Leia e aceite as licenças do Android SDK, se forem exibidas:'
@@ -111,6 +120,20 @@ try {
   & $flutter doctor
 } finally {
   Pop-Location
+}
+
+if (-not (Test-Comando docker)) {
+  Write-Warning 'Docker não encontrado. Só é preciso para tools\qualidade.ps1 -Sonar (Docker Desktop).'
+}
+
+# Em terminais novos o PATH da máquina vem antes do PATH do usuário.
+$pastaFlutter = Split-Path $flutter -Parent
+foreach ($entrada in [Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';') {
+  $pasta = $entrada.Trim().Trim('"').TrimEnd('\')
+  if ($pasta -and $pasta -ne $pastaFlutter -and (Test-Path -LiteralPath "$pasta\flutter.bat")) {
+    Write-Warning ("O PATH da máquina tem outro Flutter ($pasta), que terá prioridade sobre $pastaFlutter. " +
+      'Remova essa entrada em "Editar as variáveis de ambiente do sistema" (exige administrador).')
+  }
 }
 
 Write-Host ''

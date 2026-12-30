@@ -14,21 +14,29 @@ Práticas adotadas pelo projeto. O que é exigência de loja ou lei está em
 ## Ciclo de vida do celular
 - Ao ir para segundo plano: pausar jogo, áudio e animações; salvar o progresso.
 - Ligação, notificação ou bateria fraca não podem custar progresso.
+- Na primeira versão o progresso é salvo **no celular**; depois haverá um
+  servidor (Java ou PHP). O código de save fica atrás de uma interface para isso.
 - O save tem número de versão e sobrevive a atualização e a arquivo corrompido.
+- O cronômetro de 60 s só corre com o jogo aberto: pausar, fechar ou sair o
+  congela. Guarde o **tempo restante**, não a hora em que a pergunta começou.
 - O jogo funciona **sem internet**.
 
 ## Telas e toque
 - Respeitar área segura, recortes e proporções variadas, inclusive tablet.
+- Controle por **joystick virtual ou toque na tela**.
 - Controles ao alcance dos polegares, com alvos grandes (pelo menos 48 dp) e
   retorno visual e sonoro.
 - Botão/gesto de voltar do Android tem comportamento definido em toda tela.
 
 ## Para crianças
 - Frases curtas, ícones junto do texto e narração em voz.
-- Errar ensina: mostrar a resposta certa, sem humilhar nem travar o avanço.
-- Controle de tempo sem ansiedade desnecessária e tutorial jogável.
-- Sem mecânicas de pressão ou vício (recompensa aleatória paga, contagem para
-  voltar, notificação insistente).
+- Errar ensina: **explicação curta** sempre, sem humilhar nem travar o avanço.
+- Até 60 s por pergunta, sem ansiedade desnecessária; **tutorial inicial
+  completo** e jogável.
+- As caixas de recompensa do [design](../itens.md) são só ganhas jogando,
+  **nunca vendidas** ([segurança](seguranca.md#caixas-de-recompensa)).
+- Sem mecânicas de pressão ou vício (contagem para voltar, notificação
+  insistente).
 - Links externos e ajustes sensíveis só atrás de uma barreira para responsáveis.
 
 ## Acessibilidade

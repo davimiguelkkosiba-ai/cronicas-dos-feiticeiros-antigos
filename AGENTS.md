@@ -1,6 +1,6 @@
 # Guia para agentes e pessoas
 
-RPG 3D educativo para **crianças**, em Flutter/Dart: Android primeiro, depois
+RPG 3D educativo para **crianças de 7 a 12 anos**, em Flutter/Dart: Android primeiro, depois
 iPhone. Escreva textos do jogo, documentação e commits em português do Brasil.
 
 ## Regras obrigatórias
@@ -15,8 +15,14 @@ iPhone. Escreva textos do jogo, documentação e commits em português do Brasil
 5. Regras de jogo ficam em Dart puro, separadas da renderização, com testes.
 6. Só entram assets próprios ou com licença compatível, registrados em
    [assets/CREDITOS.md](assets/CREDITOS.md).
-7. `docs/historia/` e `docs/personagens/` são a fonte da verdade do design:
-   pergunte antes de mudá-los.
+7. Os documentos de design do responsável são a fonte da verdade:
+   [game-design.md](game-design.md), [roadmap.md](roadmap.md),
+   [licença.md](licença.md), [desafios](docs/desafios.md),
+   [feitiços](docs/feitiços.md), [itens](docs/itens.md), [mapas](docs/mapas.md),
+   `docs/historia/`, `docs/personagens/` e `README.md`. Pergunte antes de
+   mudá-los.
+8. Sem violência extrema nem cenas muito assustadoras: o vilão é redimido, não
+   destruído.
 
 ## Onde está o que
 | Assunto | Local |
@@ -28,7 +34,10 @@ iPhone. Escreva textos do jogo, documentação e commits em português do Brasil
 | Desempenho | [desempenho](docs/desenvolvimento/desempenho.md) |
 | Portões de qualidade | [qualidade](docs/desenvolvimento/qualidade.md) |
 | Assets: o que existe e como produzir | [inventário](docs/assets/inventario.md), [produção](docs/assets/producao.md) |
-| Design do jogo | [história](docs/historia/README.md), [personagens](docs/personagens/README.md) |
+| Visão geral e etapas | [game design](game-design.md), [roadmap](roadmap.md) |
+| História, fases e mecânicas | [história](docs/historia/README.md), [fases](docs/historia/fases.md), [mecânicas](docs/historia/mecânicas.md) |
+| Personagens e mapas | [personagens](docs/personagens/README.md), [mapas](docs/mapas.md) |
+| Desafios, feitiços e itens | [desafios](docs/desafios.md), [feitiços](docs/feitiços.md), [itens](docs/itens.md) |
 
 Código: `lib/main.dart` (entrada), `lib/game/` (jogo), `test/`. `assets/` guarda
 `.glb` e `.fmat`, convertidos por `hook/build.dart`. Não edite nem versione
