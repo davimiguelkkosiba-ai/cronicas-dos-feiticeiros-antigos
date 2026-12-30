@@ -24,4 +24,4 @@
 - Livros antigos que ganham vida
 
 ## 🏔️ Torre Escura
-- Local onde Morgath está selado
+- Local onde Morgath está selado.
