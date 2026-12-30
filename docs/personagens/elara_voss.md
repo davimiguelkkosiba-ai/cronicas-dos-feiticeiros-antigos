@@ -6,5 +6,13 @@ Elara cresceu em uma pequena vila comum, sem saber nada sobre o mundo da magia. 
 ## 🧭 Personalidade
 Ela é curiosa, gentil, mas às vezes insegura. Tem muito medo do poder que carrega, mas faria de tudo para proteger seus amigos.
 
+## 📊 Atributos iniciais
+- 💪 Força: 5
+- 🏃 Velocidade: 8
+- 🎯 Destreza: 7
+- 🧠 Inteligência: 10
+- ❤️ Vida: 60
+- 💧 Mana: 100
+
 ## ⚔️ Envolvimento na trama
 Ela é a única capaz de decifrar as **Crônicas dos Feiticeiros Antigos**. Os seguidores de Morgath estão procurando ela, pois precisam do seu sangue para trazê-lo de volta!
