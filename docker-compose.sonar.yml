@@ -1,0 +1,29 @@
+# SonarQube Community exclusivo deste projeto, só na própria máquina.
+# Use por tools/sonar.ps1, que antes baixa o plugin montado abaixo.
+# Banco embutido (H2): suficiente para análise local, não para um servidor de equipe.
+name: cronicas-sonar
+
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: cronicas-sonarqube
+    # Tempo para o banco fechar antes de o Docker matar o processo.
+    stop_grace_period: 2m
+    ports:
+      - "127.0.0.1:9010:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_TELEMETRY_ENABLE: "false"
+    volumes:
+      - data:/opt/sonarqube/data
+      - logs:/opt/sonarqube/logs
+      - type: bind
+        source: ./.ferramentas/sonar-plugins/sonar-flutter-plugin-0.7.0.jar
+        target: /opt/sonarqube/extensions/plugins/sonar-flutter-plugin-0.7.0.jar
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  data:
+  logs:

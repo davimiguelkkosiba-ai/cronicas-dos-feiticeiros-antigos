@@ -51,6 +51,4 @@ Para ver cada personagem, acesse: [`docs/personagens/README.md`](docs/personagen
 - Banco de dados para salvar o progresso do jogador
 
 ## 🚀 Como Rodar o Projeto
-1. Clone esse repositório
-```bash
-git clone https://github.com/seu-usuario/seu-repositorio.git
+Siga o [CONTRIBUTING.md](CONTRIBUTING.md): um script prepara o computador, inclusive o Claude Code com os MCPs e skills do projeto.
