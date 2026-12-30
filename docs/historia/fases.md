@@ -1,8 +1,3 @@
-
----
-
-# 📄 2. /docs/historia/fases.md
-```markdown
 # 🗺️ As 20 Fases Detalhadas
 
 ## FASE 1 — A CHEGADA À ACADEMIA
@@ -108,3 +103,12 @@ Morgath para de lutar, se emociona, e decide começar a aprender a ser bom novam
 
 ### 🎓 A LIÇÃO FINAL
 > **"As pessoas não nascem más. Às vezes, elas só precisam de alguém que não desista delas."**
+
+## 🤫 Fases Secretas
+Existem fases secretas escondidas no jogo! Quando o jogador descobre e completa uma fase secreta, **não é possível voltar nela novamente!**
+
+## 🔁 Voltar nas fases
+Nas fases normais, o jogador pode voltar quantas vezes quiser para tentar conseguir itens aleatórios que não conseguiu antes!
+
+## 🎁 Conteúdo pós-jogo
+Depois de terminar a história principal, existe conteúdo extra para continuar jogando, coletando itens e explorando livremente!
