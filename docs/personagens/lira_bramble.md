@@ -15,4 +15,4 @@ Alegre, muito curiosa, um pouco atrapalhada, e extremamente leal.
 - 💧 Mana: 90
 
 ## ⚔️ Envolvimento na trama
-Ela sempre acompanha Elara em todas as explorações, mesmo quando é perigoso! Às vezes a sua curiosidade acaba colocando todos em apuros!
+Ela sempre acompanha Elara em todas as explorações, mesmo quando é perigoso! Às vezes a sua curiosidade acaba colocando todos em apuros
