@@ -15,4 +15,4 @@ Calmo, sábio, muito protetor, mas guarda muitos segredos.
 - 💧 Mana: 120
 
 ## ⚔️ Envolvimento na trama
-Ele sabe quem Elara realmente é, e tenta protegê-la, mas tem medo de revelar a verdade muito cedo e colocar ela em perigo!
+Ele sabe quem Elara realmente é, e tenta protegê-la, mas tem medo de revelar a verdade muito cedo e colocar ela em perigo

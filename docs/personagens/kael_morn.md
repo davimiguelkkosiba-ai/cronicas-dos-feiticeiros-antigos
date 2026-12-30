@@ -15,4 +15,4 @@ Solitário, sarcástico, mas no fundo tem um coração bom. Não confia em ningu
 - 💧 Mana: 70
 
 ## ⚔️ Envolvimento na trama
-Ele é o único que pode guiar Elara até as ruínas escondidas, mas tem medo de que a sua família seja culpada novamente se a verdade for revelada.
+Ele é o único que pode guiar Elara até as ruínas escondidas, mas tem medo de que a sua família seja culpada novamente se a verdade for revelada

@@ -11,7 +11,13 @@ Cada personagem começa com pontos iniciais, e o jogador pode distribuir os pont
 
 ## 📌 Sistema de penalidade e recompensa
 ✅ **ACERTOU TODAS AS PERGUNTAS**: Recomenda-se investir os pontos ganhos em **Inteligência**. Não há perda de Velocidade.
-⚠️ **DEMOROU MUITO PARA RESPONDER**: Perde **2 pontos de Velocidade**, mas esses pontos **podem ser redistribuídos novamente** em outros atributos depois!
+⚠️ **DEMOROU MUITO PARA RESPONDER**: Perde **2 pontos de Velocidade**, e esses pontos **precisam ser redistribuídos MANUALMENTE** pelo jogador!
+
+## 🔁 Reset dos pontos
+O jogador pode resetar os pontos dos atributos **no máximo 3 vezes a cada 1 hora!**
+
+## 📈 Ganho de pontos
+Os pontos são ganhos ao completar cada fase, ao acertar cada pergunta educativa e também durante os combates! Conforme o jogador evolui, é necessário cada vez mais pontos para subir as habilidades!
 
 ## 🧴 Poções
 - 🩹 **Poção de Vida**: Recupera pontos de vida
@@ -26,5 +32,12 @@ Cada personagem começa com pontos iniciais, e o jogador pode distribuir os pont
 ## ✨ Feitiços
 - Feitiços de defesa, ataque, cura e iluminação
 
-## 🎬 Vídeos de transição
-Ao finalizar cada fase, um pequeno vídeo 3D é reproduzido, apresentando o próximo local, o novo inimigo e avançando a história!
+## 🎬 Cenas dentro do jogo
+As cenas de transição entre as fases são feitas **dentro do próprio jogo**, utilizando os modelos 3D dos personagens!
+
+## 🎮 Controles
+- Joystick virtual **OU** toque na tela!
+- Tutorial inicial completo para ensinar tudo para a criança!
+
+## 💾 Salvamento
+Na primeira versão, o progresso é salvo **localmente no celular**. Posteriormente, será criado um servidor (Java ou PHP) para salvar o progresso na nuvem, permitindo recuperar o jogo em qualquer aparelho!
