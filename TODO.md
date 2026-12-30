@@ -438,9 +438,9 @@ listar como aberto o que já foi respondido.
 
 | # | Entrega | Quem | Aceite | Estado |
 |---|---|---|---|---|
-| A | Hotspots de aleatório inseguro, sem enfraquecer o portão | executor | `qualidade.ps1 -Sonar` passa | concluída (aguarda V) |
-| B | Enquadramento da cena final; desafio pausado sem cortes; atributos visíveis na escolha; texto de perda de Velocidade correto; modo imersivo; salvar o tempo periodicamente | executor | testes de tela e capturas no emulador | concluída (aguarda V) |
-| C | Docs: PRG-01 com 24 perguntas, estados do TODO, créditos | executor | conferido | concluída (aguarda V) |
+| A | Hotspots de aleatório inseguro, sem enfraquecer o portão | executor | `qualidade.ps1 -Sonar` passa | concluída |
+| B | Enquadramento da cena final; desafio pausado sem cortes; atributos visíveis na escolha; texto de perda de Velocidade correto; modo imersivo; salvar o tempo periodicamente | executor | testes de tela e capturas no emulador | concluída |
+| C | Docs: PRG-01 com 24 perguntas, estados do TODO, créditos | executor | conferido | concluída |
 | V | Validação no emulador | validador | sem pendências graves ou médias | concluída (validada) |
 
 ## Próximas atividades
