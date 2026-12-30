@@ -11,9 +11,9 @@ O script não reescreve o código e termina com erro se algum portão falhar.
 |---|---|---|
 | Formatação | `lib`, `test`, `hook` formatados | `dart format lib test hook` |
 | Análise estática | nada apontado (`analysis_options.yaml`, modo estrito) | skill `dart-run-static-analysis` |
-| Testes e cobertura | testes passando e pelo menos **50%** das linhas de `lib/` (`$CoberturaMinimaPadrao` em `tools/comum.ps1`; medido: 54,1%) | skills `dart-add-unit-test`, `dart-collect-coverage` |
+| Testes e cobertura | testes passando e pelo menos **91%** das linhas de `lib/` (`$CoberturaMinimaPadrao` em `tools/comum.ps1`; medido: 96,5%, com 239 testes) | skills `dart-add-unit-test`, `dart-collect-coverage` |
 | Código duplicado | [PMD CPD](https://pmd.github.io/pmd/pmd_userdocs_cpd.html), em `lib/` e `test/`, blocos de 100 tokens ou mais | extrair o trecho comum |
-| SonarQube (`-Sonar`) | Quality Gate próprio `Cronicas`, sobre o código inteiro: nenhum apontamento, hotspots 100% revisados, cobertura mínima de 50%, duplicação até 3%, testes sem falhas nem erros | ver o painel |
+| SonarQube (`-Sonar`) | Quality Gate próprio `Cronicas`, sobre o código inteiro: nenhum apontamento, hotspots 100% revisados, cobertura mínima de 91%, duplicação até 3%, testes sem falhas nem erros | ver o painel |
 
 O PMD não tem regras para Dart: dele só se usa o CPD. O SonarQube **não detecta
 duplicação em Dart**: a condição de 3% não protege o código Dart, quem faz isso é

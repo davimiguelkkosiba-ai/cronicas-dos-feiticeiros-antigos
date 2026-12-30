@@ -1,0 +1,218 @@
+[
+  {
+    "id": "PRG-01-001",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete: A coruja ___ de noite.",
+    "alternativas": ["voa", "voam", "voamos", "voas"],
+    "correta": 0,
+    "explicacao": "\"A coruja\" é uma só, então o verbo fica no singular: voa."
+  },
+  {
+    "id": "PRG-01-002",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete: Os alunos ___ para a aula.",
+    "alternativas": ["vai", "vão", "vou", "vais"],
+    "correta": 1,
+    "explicacao": "\"Os alunos\" são vários e são \"eles\". Dizemos: eles vão."
+  },
+  {
+    "id": "PRG-01-003",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete: Eu ganhei ___ varinha nova.",
+    "alternativas": ["um", "uns", "uma", "umas"],
+    "correta": 2,
+    "explicacao": "\"Varinha\" é uma palavra feminina e está no singular: uma varinha."
+  },
+  {
+    "id": "PRG-01-004",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete: Na estante há dois ___.",
+    "alternativas": ["livro", "livra", "livras", "livros"],
+    "correta": 3,
+    "explicacao": "Dois é mais de um, então a palavra vai para o plural: livros."
+  },
+  {
+    "id": "PRG-01-005",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Escolha a escrita certa: A ___ pousou na flor.",
+    "alternativas": ["borbuleta", "borboleta", "borboletta", "barboleta"],
+    "correta": 1,
+    "explicacao": "O certo é \"borboleta\": bor-bo-le-ta, com O nas duas primeiras sílabas."
+  },
+  {
+    "id": "PRG-01-006",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete com o contrário de \"alto\": O muro é ___.",
+    "alternativas": ["baixo", "grande", "largo", "comprido"],
+    "correta": 0,
+    "explicacao": "O contrário de alto é baixo. Palavras com sentidos opostos são antônimos."
+  },
+  {
+    "id": "PRG-01-007",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete a palavra: ta___bor.",
+    "alternativas": ["n", "r", "m", "l"],
+    "correta": 2,
+    "explicacao": "Antes de P e de B escrevemos M: tambor."
+  },
+  {
+    "id": "PRG-01-008",
+    "materia": "portugues",
+    "dificuldade": 1,
+    "enunciado": "Complete: Ontem a menina ___ um desenho.",
+    "alternativas": ["faz", "fará", "fazem", "fez"],
+    "correta": 3,
+    "explicacao": "\"Ontem\" já passou, e a menina é uma só: ela fez."
+  },
+  {
+    "id": "PRG-01-009",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: Amanhã nós ___ a biblioteca.",
+    "alternativas": ["visitávamos", "visitaram", "visitaremos", "visitará"],
+    "correta": 2,
+    "explicacao": "\"Amanhã\" é futuro e o sujeito é \"nós\": nós visitaremos."
+  },
+  {
+    "id": "PRG-01-010",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: Quero brincar, ___ preciso estudar.",
+    "alternativas": ["mas", "mais", "más", "mãos"],
+    "correta": 0,
+    "explicacao": "\"Mas\" liga ideias opostas, como \"porém\". \"Mais\" indica quantidade."
+  },
+  {
+    "id": "PRG-01-011",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: ___ muitos livros nesta estante.",
+    "alternativas": ["A", "Há", "Ah", "À"],
+    "correta": 1,
+    "explicacao": "\"Há\", com H, pode significar \"existem\": há muitos livros."
+  },
+  {
+    "id": "PRG-01-012",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: Um balão, dois ___.",
+    "alternativas": ["balãos", "balães", "balãoes", "balões"],
+    "correta": 3,
+    "explicacao": "O plural de \"balão\" é \"balões\"."
+  },
+  {
+    "id": "PRG-01-013",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete com um sinônimo de \"contente\": Lira ficou ___.",
+    "alternativas": ["cansada", "brava", "alegre", "assustada"],
+    "correta": 2,
+    "explicacao": "\"Alegre\" quer dizer quase o mesmo que \"contente\": são sinônimos."
+  },
+  {
+    "id": "PRG-01-014",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete a pergunta: ___ você está sorrindo?",
+    "alternativas": ["Porque", "Por que", "Porquê", "Por quê"],
+    "correta": 1,
+    "explicacao": "No começo de uma pergunta usamos \"por que\", separado e sem acento."
+  },
+  {
+    "id": "PRG-01-015",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: Um grupo de peixes é um ___.",
+    "alternativas": ["rebanho", "enxame", "pomar", "cardume"],
+    "correta": 3,
+    "explicacao": "Cardume é o coletivo de peixes. Enxame é de abelhas."
+  },
+  {
+    "id": "PRG-01-016",
+    "materia": "portugues",
+    "dificuldade": 2,
+    "enunciado": "Complete: As portas do salão estão ___.",
+    "alternativas": ["abertas", "aberto", "aberta", "abertos"],
+    "correta": 0,
+    "explicacao": "\"As portas\" é feminino e plural, então usamos \"abertas\"."
+  },
+  {
+    "id": "PRG-01-017",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Kael dormiu ___ e acordou com sono.",
+    "alternativas": ["mau", "mal", "maus", "má"],
+    "correta": 1,
+    "explicacao": "\"Mal\" é o contrário de \"bem\". \"Mau\" é o contrário de \"bom\"."
+  },
+  {
+    "id": "PRG-01-018",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Ontem ___ muitas perguntas na aula.",
+    "alternativas": ["houveram", "houvemos", "houve", "ouve"],
+    "correta": 2,
+    "explicacao": "Com o sentido de \"existir\", o verbo haver fica no singular: houve."
+  },
+  {
+    "id": "PRG-01-019",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Se eu ___ uma coruja, voaria à noite.",
+    "alternativas": ["sou", "serei", "seja", "fosse"],
+    "correta": 3,
+    "explicacao": "Para imaginar algo, combinamos \"se eu fosse\" com \"voaria\"."
+  },
+  {
+    "id": "PRG-01-020",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Nós fomos ___ biblioteca.",
+    "alternativas": ["à", "a", "há", "ah"],
+    "correta": 0,
+    "explicacao": "\"Fomos a\" mais \"a biblioteca\": os dois \"a\" se juntam e viram \"à\", com crase."
+  },
+  {
+    "id": "PRG-01-021",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Lira estudou muito, ___ acertou as respostas.",
+    "alternativas": ["mas", "porém", "por isso", "ou"],
+    "correta": 2,
+    "explicacao": "\"Por isso\" mostra consequência: acertar foi resultado de estudar."
+  },
+  {
+    "id": "PRG-01-022",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: ___ dois anos que estudo desenho.",
+    "alternativas": ["Fazem", "Faz", "Fizeram", "Fazemos"],
+    "correta": 1,
+    "explicacao": "Quando indica tempo que passou, o verbo fazer fica no singular: faz."
+  },
+  {
+    "id": "PRG-01-023",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Este caderno é para ___ estudar.",
+    "alternativas": ["mim", "me", "comigo", "eu"],
+    "correta": 3,
+    "explicacao": "Quando a palavra é quem faz a ação do verbo, usamos \"eu\": para eu estudar."
+  },
+  {
+    "id": "PRG-01-024",
+    "materia": "portugues",
+    "dificuldade": 3,
+    "enunciado": "Complete: Ontem eu ___ o meu livro para a aula.",
+    "alternativas": ["trouxe", "trousse", "truxe", "trazi"],
+    "correta": 0,
+    "explicacao": "O passado de \"trazer\" é irregular: eu trouxe, escrito com X."
+  }
+]
