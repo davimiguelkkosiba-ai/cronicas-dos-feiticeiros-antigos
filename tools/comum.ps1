@@ -7,10 +7,10 @@ $Raiz = Split-Path $PSScriptRoot -Parent
 $Ferramentas = Join-Path $Raiz '.ferramentas'
 $Relatorios = Join-Path $Raiz 'build/reports'
 $NoWindows = [Environment]::OSVersion.Platform -eq 'Win32NT'
-# Cobertura mínima de linhas de lib/, em %. Medida em dez/2026: 54% (a cena 3D
-# precisa de GPU, que os testes de PC não têm). Aumente conforme as regras de
-# jogo em Dart puro, com testes, forem criadas; não diminua.
-$CoberturaMinimaPadrao = 50
+# Cobertura mínima de linhas de lib/, em %. Medida em dez/2026: 96,5% (250 testes).
+# O mínimo é a medida menos 5 pontos (91,5), arredondado para baixo por ser inteiro.
+# Aumente conforme as regras de jogo em Dart puro, com testes, forem criadas; não diminua.
+$CoberturaMinimaPadrao = 91
 
 function Get-Flutter {
   $comando = Get-Command flutter -ErrorAction SilentlyContinue

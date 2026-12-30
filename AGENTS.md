@@ -39,9 +39,13 @@ iPhone. Escreva textos do jogo, documentação e commits em português do Brasil
 | Personagens e mapas | [personagens](docs/personagens/README.md), [mapas](docs/mapas.md) |
 | Desafios, feitiços e itens | [desafios](docs/desafios.md), [feitiços](docs/feitiços.md), [itens](docs/itens.md) |
 
-Código: `lib/main.dart` (entrada), `lib/game/` (jogo), `test/`. `assets/` guarda
-`.glb` e `.fmat`, convertidos por `hook/build.dart`. Não edite nem versione
-`flutter_scene_generated/`.
+Código: `lib/main.dart` (entrada), `lib/app.dart` (montagem do app), `lib/dominio/`
+(regras de jogo em Dart puro), `lib/dados/` (conteúdo e gravação), `lib/telas/`
+(telas e widgets), `lib/cena3d/` (cenas 3D). `test/` tem testes por área e
+`test/apoio/` com auxiliares. `assets/` guarda `.glb` e `.fmat`, convertidos por
+`hook/build.dart`; os dados do jogo (perguntas e roteiro) são JSON em
+`assets/dados/`, e os modelos provisórios ficam em `assets/modelos/`, gerados
+por `tools/blender/gerar.ps1`. Não edite nem versione `flutter_scene_generated/`.
 
 ## Stack
 - Flutter **3.50.4 stable ou mais novo** (Dart 3.14). Não use o canal master.
@@ -59,6 +63,7 @@ Código: `lib/main.dart` (entrada), `lib/game/` (jogo), `test/`. `assets/` guard
 | Medir desempenho (aparelho real) | `flutter run --profile --enable-flutter-gpu` |
 | **Portões de qualidade** | `powershell -ExecutionPolicy Bypass -File tools\qualidade.ps1` |
 | Portões com SonarQube (Docker) | o mesmo, acrescentando `-Sonar` |
+| Recriar os modelos provisórios (Blender) | `powershell -ExecutionPolicy Bypass -File tools\blender\gerar.ps1` |
 
 Só diga que terminou com os portões passando e, se mudou o visual, depois de ver
 no emulador ou aparelho (os testes de PC não têm GPU).

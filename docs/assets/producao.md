@@ -85,6 +85,31 @@ Draco), confirme que o `flutter_scene` a carrega.
 **Aceite:** abre no emulador ou aparelho sem erro, escala e orientação certas,
 animações tocam, dentro das metas (ou exceção justificada).
 
+### Modelos provisórios por script
+
+Os modelos da Fase 1 em `assets/modelos/` são **provisórios** e saem de scripts
+Python em `tools/blender/`, que rodam dentro do Blender em modo `--background`.
+Não precisam do MCP. Para recriá-los:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\blender\gerar.ps1
+powershell -ExecutionPolicy Bypass -File tools\blender\gerar.ps1 -Previas C:\caminho\fora\do\repo
+```
+
+- O `-Previas` renderiza imagens de conferência numa pasta **fora** do repositório.
+- O script acha o Blender em `$env:BLENDER`, no `PATH` ou na versão mais nova em
+  `Program Files\Blender Foundation`. Testado com Blender 5.3.1; instalação com
+  `tools\setup.ps1 -ComBlender`.
+- Gera `personagens/{elara,lira,kael,thalion}.glb` e `cenarios/f01_academia.glb`.
+  A saída é determinística: duas execuções geram arquivos idênticos.
+- Sai com erro se o Blender não for achado ou se algum script Python falhar.
+- Para mudar um modelo, altere o script (`personagens.py`, `academia.py`, com as
+  funções de `comum.py`), rode o `gerar.ps1` e depois `test/assets/modelos_test.dart`,
+  que lê os `.glb` sem Blender. Mudanças de arquivo entram no
+  [CREDITOS](../../assets/CREDITOS.md).
+- Os provisórios não têm esqueleto nem animação: pernas e braços são nós separados,
+  girados pelo código ao andar.
+
 ## Materiais e efeitos visuais
 
 Materiais `.fmat` em `assets/materiais/`, compilados pelo mesmo hook. Efeitos

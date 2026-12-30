@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "chegada": [
+    {"quem": "narrador", "texto": "Os portões da Academia de Veridia se abrem. É o primeiro dia de {jogador} por aqui!"},
+    {"quem": "narrador", "texto": "Vitrais coloridos brilham no salão, e um tapete roxo leva até o Mestre Thalion."},
+    {"quem": "jogador", "texto": "Que lugar enorme! Antes de tudo, quero conhecer o pessoal."}
+  ],
+  "colegas": {
+    "elara": [
+      {"quem": "elara", "texto": "Oi! Eu sou a Elara. Também cheguei há pouco e ainda me perco nos corredores."},
+      {"quem": "jogador", "texto": "Meu nome é {jogador}. A gente pode descobrir os caminhos em equipe."},
+      {"quem": "elara", "texto": "Eu ia gostar muito! Às vezes fico insegura, mas com companhia tudo parece mais fácil."},
+      {"quem": "elara", "texto": "Se precisar de ajuda, me chame. Amigos cuidam uns dos outros."}
+    ],
+    "lira": [
+      {"quem": "lira", "texto": "Oiê! Eu sou a Lira! Você viu aqueles vitrais? E as estantes? Eu quero ver tudo!"},
+      {"quem": "jogador", "texto": "Oi, Lira! Meu nome é {jogador}. Cuidado com esse tapete roxo!"},
+      {"quem": "lira", "texto": "Ops! Foi quase. Na minha família todos são curandeiros, então de tombo a gente entende."},
+      {"quem": "lira", "texto": "Pode contar comigo, {jogador}. Amizade minha não desgruda!"}
+    ],
+    "kael": [
+      {"quem": "kael", "texto": "Veio falar comigo? Deve ter errado o caminho. A biblioteca fica para o outro lado."},
+      {"quem": "jogador", "texto": "Não errei, não. Meu nome é {jogador}, e eu quis dizer oi."},
+      {"quem": "kael", "texto": "Hum. Eu sou o Kael. Costumo ficar na minha."},
+      {"quem": "kael", "texto": "Mas, já que perguntou: leia com calma antes de responder. A pressa engana."}
+    ]
+  },
+  "thalionEspera": [
+    {"quem": "thalion", "texto": "Que alegria ver você na Academia, {jogador}!"},
+    {"quem": "thalion", "texto": "Antes da nossa conversa, vá conhecer seus dois colegas. Ninguém aprende magia só com livros."}
+  ],
+  "thalionDesafio": [
+    {"quem": "thalion", "texto": "Muito bem, {jogador}. Vejo que você já começou a fazer amizades."},
+    {"quem": "thalion", "texto": "Na magia, cada palavra importa. Uma frase incompleta pode dar um resultado bem engraçado."},
+    {"quem": "thalion", "texto": "Complete as frases que vou mostrar. Se errar, tudo bem: errar também ensina."},
+    {"quem": "jogador", "texto": "Pode começar, Mestre. Vou pensar com calma."}
+  ],
+  "cenaFinal": [
+    {"quem": "thalion", "texto": "Você se saiu bem, {jogador}. O importante é continuar aprendendo, um passo de cada vez."},
+    {"quem": "thalion", "texto": "Tenho uma notícia: as aulas de magia vão começar, e a primeira será a de poções!"},
+    {"quem": "jogador", "texto": "Poções! Mal posso esperar."},
+    {"quem": "narrador", "texto": "Com novos amigos por perto, {jogador} está a um passo da primeira aula de poções."}
+  ],
+  "dicas": {
+    "andar": "Arraste o controle no canto de baixo, à esquerda, para andar pelo salão.",
+    "conversar": "Chegue perto de um colega e toque em \"Conversar\".",
+    "thalion": "Agora siga o tapete roxo e fale com o Mestre Thalion.",
+    "desafio": "Toque na resposta que completa a frase. São 60 segundos, e o relógio fica parado enquanto o jogo está pausado.",
+    "atributos": "Use seus pontos para deixar um atributo mais forte. Leia o que cada um faz."
+  }
+}

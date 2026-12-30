@@ -1,18 +1,18 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'game/smoke_scene.dart';
+import 'app.dart';
 
-void main() => runApp(const CronicasApp());
-
-class CronicasApp extends StatelessWidget {
-  const CronicasApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Crônicas dos Feiticeiros Antigos',
-      debugShowCheckedModeBanner: false,
-      home: SmokeScene(),
-    );
-  }
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // O jogo é feito para a tela deitada.
+  unawaited(
+    SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]),
+  );
+  runApp(const CronicasApp());
 }

@@ -19,6 +19,9 @@ gráfica: desistem, se acalmam ou desaparecem em magia.
   `P3` = Fases 11–20 e publicação.
 - **Status:** `pendente` → `produção` → `validação` → `aceito`. Só vira `aceito`
   depois de revisado por um agente ou pessoa **diferente** de quem produziu.
+  `validação (provisório)` = já existe na primeira versão (gerada por script ou
+  escrita por agente), ainda sem a revisão final; detalhes em
+  [`assets/CREDITOS.md`](../../assets/CREDITOS.md).
 - **ID:** não muda depois de criado; use-o no commit e em
   [`assets/CREDITOS.md`](../../assets/CREDITOS.md).
 
@@ -46,7 +49,7 @@ de `assets/` (proposta: `arte/`).
 |---|---|---|---|---|---|
 | DIR-01 | Guia de estilo (formas, paleta, proporções) | `docs/assets/estilo.md` | P | P0 | pendente |
 | DIR-02 | Folhas de conceito dos 5 personagens | `arte/conceito/` | P | P0 | pendente |
-| DIR-03 | Roteiro de diálogos e tutorial da Fase 1 | `assets/dados/roteiro/fase_01.json` | P | P0 | pendente |
+| DIR-03 | Roteiro de diálogos e tutorial da Fase 1 | `assets/dados/roteiro/fase_01.json` | P | P0 | validação (provisório) |
 | DIR-04 | Roteiros das Fases 2–20 | `assets/dados/roteiro/fase_NN.json` | P | P1–P3 | pendente |
 
 ## 1. Personagens principais
@@ -56,10 +59,10 @@ Animações propostas: `parado`, `andar`, `correr`, `conjurar`, `atacar`, `dano`
 
 | ID | Personagem | Arquivo | Fases | Base | Prior. | Status |
 |---|---|---|---|---|---|---|
-| PER-01 | Elara Voss | `elara.glb` | 1–20 | D | P0 | pendente |
-| PER-02 | Kael Morn | `kael.glb` | 1–20 | D | P0 | pendente |
-| PER-03 | Lira Bramble | `lira.glb` | 1–20 | D | P0 | pendente |
-| PER-04 | Mestre Thalion | `thalion.glb` | 1, 9 e cenas | D | P0 | pendente |
+| PER-01 | Elara Voss | `elara.glb` | 1–20 | D | P0 | validação (provisório) |
+| PER-02 | Kael Morn | `kael.glb` | 1–20 | D | P0 | validação (provisório) |
+| PER-03 | Lira Bramble | `lira.glb` | 1–20 | D | P0 | validação (provisório) |
+| PER-04 | Mestre Thalion | `thalion.glb` | 1, 9 e cenas | D | P0 | validação (provisório) |
 | PER-05 | Morgath (forma sombria) | `morgath_sombrio.glb` | 19–20 | D | P3 | pendente |
 | PER-06 | Morgath jovem, bondoso | `morgath_jovem.glb` | 12–14 | P | P3 | pendente |
 | PER-07 | Morgath redimido (variação de material) | `morgath_redimido.fmat` | 20 | P | P3 | pendente |
@@ -97,7 +100,7 @@ de alguns deles às fases é deduzida (`P`).
 | ID | Cenário | Arquivo | Fase | Base | Prior. | Status |
 |---|---|---|---|---|---|---|
 | CEN-00 | Kit modular da Academia | `kit_academia.glb` | 1–3, 9, 13 | P | P0 | pendente |
-| CEN-01 | Entrada e salão da Academia de Veridia | `f01_academia.glb` | 1 | P | P0 | pendente |
+| CEN-01 | Entrada e salão da Academia de Veridia | `f01_academia.glb` | 1 | P | P0 | validação (provisório) |
 | CEN-02 | Laboratório de poções | `f02_sala_pocoes.glb` | 2 | D | P1 | pendente |
 | CEN-03 | Sala de feitiços | `f03_sala_feiticos.glb` | 3 | P | P1 | pendente |
 | CEN-04 | Jardins da Academia (com o símbolo antigo) | `f04_jardins.glb` | 4 | D | P1 | pendente |
@@ -293,7 +296,7 @@ Arquivo: `assets/dados/perguntas/fase_NN.json`.
 
 | ID | Fase | Matéria e tema | Qtde. | Prior. | Status |
 |---|---|---|---|---|---|
-| PRG-01 | 1 | Português: completar frases | 15 | P0 | pendente |
+| PRG-01 | 1 | Português: completar frases | 24 | P0 | validação (provisório) |
 | PRG-02 | 2 | Ciências: ervas mágicas | 15 | P1 | pendente |
 | PRG-03 | 3 | Matemática: somas e subtrações | 15 | P1 | pendente |
 | PRG-04 | 4 | Ciências: plantas | 15 | P1 | pendente |
